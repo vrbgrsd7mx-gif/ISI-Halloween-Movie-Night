@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halloween Movie Night at ISI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+    h1 {
+      color: orange;
+      text-align: center;
+    }
+    form {
+      background: #333;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      margin-top: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: none;
+    }
+    input {
+      font-size: 16px;
+    }
+    button {
+      background-color: orange;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message {
+      margin-top: 15px;
+      color: lightgreen;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Halloween Movie Night at ISI 🎃</h1>
+  <p>Register now to reserve your spot!</p>
+  
+  <form id="registrationForm" action="https://docs.google.com/forms/d/e/1FAIpQLSeCbvmbyVymJ7BOVZ-Ccf1EFpy2mVLdWH3inUnVyHfs5_c7og/formResponse" method="POST" target="hidden_iframe">
+    <input type="text" name="entry.864872640" id="fullname" placeholder="Full Name" required>
+    <input type="tel" name="entry.203370888" placeholder="Phone Number" required>
+    <button type="submit">Register</button>
+  </form>
+
+  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+  <p id="message"></p>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', function(e) {
+      // Small delay to ensure form submits
+      setTimeout(function() {
+        const name = document.getElementById('fullname').value;
+        message.innerText = `Thank you, ${name}! Your registration has been received.`;
+        form.reset(); // Clear the form fields
+      }, 500);
+    });
+  </script>
+</body>
+</html>
